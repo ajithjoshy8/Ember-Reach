@@ -35,7 +35,7 @@
   .brand-mark{width:40px;height:40px;color:var(--gold)}
   .brand h1{font-size:24px;letter-spacing:.095em;font-weight:800;line-height:.95}
   .brand p{color:#be9e78;font:500 8px var(--mono);letter-spacing:.18em;margin-top:6px}
-  .mast-right{display:flex;align-items:center;gap:12px}
+  .mast-right{display:flex;align-items:center;gap:12px;flex-shrink:0}
   #weather{display:flex;align-items:center;gap:9px;text-align:left;padding:5px 9px;white-space:nowrap;border-radius:4px}
   #weather .ico{width:23px;height:23px;color:#edbd82}
   #clockTime{font:600 14px var(--mono);letter-spacing:.02em;display:block}
@@ -43,18 +43,11 @@
   .keybtn,.map-open,.toggle,.slot,.small-action,.command button,.outline{border:1px solid var(--line);border-radius:5px;background:#17211ddd;transition:background .18s,border-color .18s,color .18s,transform .18s;box-shadow:0 2px 8px #10181021}
   .keybtn:hover,.map-open:hover,.toggle:hover,.slot:hover,.small-action:hover,.command button:hover,.outline:hover,#weather:hover{background:#333b2d;border-color:#f0c38987;color:#fff4db}
   button:active:not(:disabled){transform:translateY(1px)}
-  .keybtn{width:39px;height:37px;display:inline-grid;place-items:center;padding:0;position:relative}
-  .keybtn[aria-pressed=true],.toggle[aria-pressed=true],.small-action[aria-pressed=true]{background:#3a3524;color:var(--gold);border-color:#eead738f}
+  .keybtn{width:39px;height:37px;display:inline-grid;place-items:center;padding:0;position:relative;flex-shrink:0}
   .keybtn .ico{width:18px;height:18px}
   .compass-wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,34vw);text-align:center}
   #compass{height:32px;position:relative;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);border-bottom:1px solid #e8e0b92c;font:500 10px var(--mono);color:#d8d5bd}
-  .cc{position:absolute;top:0;height:30px;min-width:1px;transform:translateX(-50%);padding-top:1px}
-  .cc:after{content:'';position:absolute;bottom:0;left:50%;width:1px;height:5px;background:#e9e3baa0}
-  .cc.minor{top:13px}
-  .cc.minor:after{height:4px;background:#e9e3ba58}
-  .cc.pin{color:var(--gold)}
   .compass-needle{position:absolute;width:1px;height:22px;top:12px;left:50%;background:#f4ae76;box-shadow:0 0 7px #f4ae7688}
-  .compass-needle:after{content:'';position:absolute;top:-1px;left:-3px;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:5px solid #f4ae76}
   #heading{font:500 9px var(--mono);letter-spacing:.13em;color:#f3bd84;margin-top:4px;height:12px}
   .left-hud{position:absolute;top:calc(var(--head) + 30px + env(safe-area-inset-top));left:calc(var(--edge) + env(safe-area-inset-left));width:215px;display:grid;gap:16px}
   .location{display:flex;flex-direction:column;gap:3px;text-shadow:0 2px 10px #151d15ca}
@@ -67,18 +60,10 @@
   .profile-mark .ico{width:16px;height:16px}
   .profile-name{font-size:15px;font-weight:700;line-height:1.1}
   .profile .eyebrow{display:block;font-size:8px;letter-spacing:.12em;margin-top:2px}
-  #pill{margin-left:auto;color:#f0be87;border:1px solid #edb27d4b;border-radius:4px;background:#d49a6014;padding:4px 6px;font:600 9px var(--mono);white-space:nowrap;transition:background .2s}
-  #pill:hover{background:#d49a6040}
+  #pill{margin-left:auto;color:#f0be87;border:1px solid #edb27d4b;border-radius:4px;background:#d49a6014;padding:4px 6px;font:600 9px var(--mono);white-space:nowrap}
   .hp-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;color:#e9e0c9;font:500 9px var(--mono);letter-spacing:.06em}
   #hp{height:5px;background:#dd7d6f21;border-radius:2px;overflow:hidden}
-  #hp i,.meter i,.quest-track i,#o2f{height:100%;display:block;background:var(--c,#d58169);border-radius:inherit;transition:width .23s linear}
-  #needs{display:grid;gap:6px;margin-top:11px}
-  .need{display:grid;grid-template-columns:14px 42px minmax(15px,1fr) 22px;align-items:center;gap:5px;color:#d8d4be;font-size:11px;line-height:1}
-  .need .ico{width:12px;height:12px;color:var(--c)}
-  .meter{height:2px;background:#e2dccc30;border-radius:4px;overflow:hidden}
-  .need output{text-align:right;font:400 9px var(--mono);color:#cbc7b4}
-  #buffs{display:flex;align-items:center;gap:5px;margin-top:0;color:#f3b686;font:500 9px var(--mono);flex-wrap:wrap}
-  #buffs:not(:empty){margin-top:9px}
+  #hp i,.quest-track i{height:100%;display:block;background:var(--c,#d58169);border-radius:inherit;transition:width .23s linear}
   #treat{padding:4px 7px;font-size:10px;margin-top:8px}
   .objective{position:relative;padding:11px 12px 10px 13px;border-left:2px solid #edab74;background:linear-gradient(90deg,#1a241edf,#1b251ba6 80%,#1b251b10);text-shadow:0 1px 4px #172018}
   .objective .eyebrow{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:9px}
@@ -89,8 +74,6 @@
   .quest-track{flex:1;height:3px;background:#ecd2a530;border-radius:2px;--c:#f3ad70}
   .journal-link{display:flex;align-items:center;gap:6px;color:#e8dac1;padding:0;margin-top:10px;font-size:11px;text-align:left}
   .journal-link .ico{width:12px;height:12px;color:#ebb882}
-  .journal-link kbd{margin-left:3px;height:15px;min-width:17px}
-  .journal-link:hover{color:var(--gold)}
   .right-hud{position:absolute;top:calc(var(--head) + 30px + env(safe-area-inset-top));right:calc(var(--edge) + env(safe-area-inset-right));width:162px;display:grid;gap:8px}
   .scanner-head{display:flex;align-items:center;justify-content:space-between;gap:4px;text-shadow:0 1px 5px #1b241a}
   .scanner-head .eyebrow{color:#eee7d0;font-size:9px;white-space:nowrap}
@@ -101,39 +84,22 @@
   .map-open{display:flex;align-items:center;gap:7px;padding:6px 7px;font-weight:600;font-size:12px;white-space:nowrap}
   .map-open .ico{color:#eab27d;width:15px;height:15px}
   .map-open kbd{margin-left:auto}
-  #messages{position:absolute;inset:calc(var(--head) + 24px) 0 auto;text-align:center;padding:0 23%;pointer-events:none}
-  #toast{display:inline-flex;align-items:center;gap:7px;color:#fff0d7;text-shadow:0 2px 4px #11170e;font-weight:600;opacity:0;transform:translateY(-5px);transition:opacity .22s,transform .22s;background:#1e291fd9;border:1px solid transparent;border-radius:4px;max-width:100%;padding:0;font-size:13px}
-  #toast.active{opacity:1;transform:none;border-color:#ecdeae42;padding:7px 12px}
-  #hitPop{color:#ffd19b;font:600 13px var(--mono);text-shadow:0 2px 6px #181b14;opacity:0;transition:opacity .16s;margin-top:5px}
-  #hitPop.active{opacity:1}
-  #perf{color:#e8e3d1;text-shadow:0 1px 4px #181b14;font:500 9px var(--mono);margin-top:3px}
-  #context{position:absolute;left:50%;bottom:clamp(149px,22vh,220px);transform:translateX(-50%);border:1px solid #e6ddae5c;border-radius:5px;background:#1c261ee8;box-shadow:0 4px 22px #17201943;display:flex;align-items:center;gap:9px;padding:6px 11px 6px 6px;text-align:left;transition:background .2s}
-  #context:hover{background:#30392b}
-  #context kbd{width:31px;height:31px;font-size:13px;color:#26231a;background:#f2ba82;border-color:#ffdcab;display:grid}
-  #context b{font-size:14px;font-weight:700;line-height:1.1;display:block;white-space:nowrap}
-  #context small{display:block;color:#c7c5ae;font:400 8px var(--mono);letter-spacing:.09em;text-transform:uppercase;margin-top:3px}
-  #o2{position:absolute;bottom:calc(clamp(149px,22vh,220px) + 56px);left:50%;transform:translateX(-50%);width:min(190px,48vw);color:#c8e5e5;padding:7px 10px;background:#192e32dd;border:1px solid #81c0c67a;border-radius:4px;font:500 10px var(--mono);--c:#8ad5db}
-  #o2t{float:right}
-  #o2 .meter{height:3px;margin-top:6px}
+  #messages{position:absolute;inset:calc(var(--head) + 14px) 0 auto;text-align:center;padding:0 23%;pointer-events:none;z-index:3}
+  #toast{display:inline-flex;align-items:center;gap:7px;color:#fff0d7;text-shadow:0 2px 4px #11170e;font-weight:600;opacity:0;transform:translateY(-5px);transition:opacity .22s,transform .22s;background:#1e291ff2;border:1px solid transparent;border-radius:4px;max-width:100%;padding:0;font-size:13px}
+  #toast.active{opacity:1;transform:none;border-color:#ecdeae42;padding:6px 12px}
   .move{position:absolute;bottom:calc(27px + env(safe-area-inset-bottom));left:calc(var(--edge) + env(safe-area-inset-left));display:grid;grid-template-columns:100px auto;align-items:end;gap:12px}
-  #joy{position:relative;width:100px;aspect-ratio:1;border:1px solid #e4e0bd80;border-radius:50%;background:radial-gradient(circle,#323b2785,#202b2373);box-shadow:inset 0 0 0 6px #15231836,0 2px 15px #15201732;touch-action:none;cursor:grab}
-  #joy:active{cursor:grabbing}
-  #joy:before,#joy:after{content:'';position:absolute;background:#e0ddbe33;left:50%;top:11%;bottom:11%;width:1px;pointer-events:none}
-  #joy:after{transform:rotate(90deg)}
-  #knob{position:absolute;inset:31%;z-index:1;display:grid;place-items:center;border-radius:50%;background:#f6e9c33a;border:1px solid #f0e5c599;box-shadow:0 2px 9px #131c14aa;color:#f4e7cb;pointer-events:none;transition:background .2s}
+  #joy{position:relative;width:100px;aspect-ratio:1;border:1px solid #e4e0bd80;border-radius:50%;background:radial-gradient(circle,#323b2785,#202b2373);touch-action:none;cursor:grab}
+  #knob{position:absolute;inset:31%;z-index:1;display:grid;place-items:center;border-radius:50%;background:#f6e9c33a;border:1px solid #f0e5c599;color:#f4e7cb;pointer-events:none}
   #knob .ico{width:17px;height:17px}
   .move-info{padding-bottom:3px;display:grid;gap:7px}
   .move-info .eyebrow{color:#eee2c8;font-size:8px;white-space:nowrap}
-  .move-info kbd{margin-right:4px;height:15px;min-width:18px}
-  #auto{width:max-content;padding:3px 6px;color:#e6dfc9;font:500 8px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+  #auto{width:max-content;padding:3px 6px;color:#e6dfc9;font:500 8px var(--mono);text-transform:uppercase}
   .hotbar{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;gap:7px;width:max-content}
-  .hotbar-head{display:flex;align-items:center;justify-content:center;gap:10px;color:#f4e8cd;text-shadow:0 1px 5px #162016;font-size:9px}
+  .hotbar-head{display:flex;align-items:center;justify-content:center;gap:10px;color:#f4e8cd;font-size:9px}
   .hotbar-head:before,.hotbar-head:after{content:'';height:1px;width:32px;background:#d1cbad72}
   .slots{display:flex;gap:5px}
   .slot{width:60px;height:60px;display:grid;grid-template-rows:1fr 13px;justify-items:center;align-items:center;padding:12px 2px 5px;position:relative;color:#efe5cc}
   .slot .ico{width:21px;height:21px;color:#e8c49f}
-  .slot[data-empty=true] .ico{color:#a7a78f}
-  .slot[data-empty=true] output{color:#acaa95}
   .slot kbd{position:absolute;top:3px;left:4px;font-size:8px;height:13px;min-width:13px;padding:0 2px}
   .slot output{position:absolute;right:5px;top:4px;font:500 10px var(--mono);color:#f5e8c9}
   .slot-label{font-weight:600;font-size:10px;line-height:1;white-space:nowrap}
@@ -142,50 +108,95 @@
   .actions-hud{position:absolute;right:calc(var(--edge) + env(safe-area-inset-right));bottom:calc(26px + env(safe-area-inset-bottom));display:grid;gap:7px;justify-items:end}
   .field-row,.action-row{display:flex;gap:5px;align-items:stretch}
   .field-row .keybtn{background:#1c251de6}
-  .field-row .keybtn:hover{background:#393e2e}
   .small-action{position:relative;padding:3px 4px 4px;width:44px;height:51px;display:grid;place-items:center;align-content:center;gap:2px;font-size:9px;line-height:1;color:#e3dec7}
   .small-action .ico{color:#e4c199;width:16px;height:16px}
   .small-action kbd{position:absolute;top:2px;left:2px;height:11px;min-width:11px;padding:0 1px;font-size:7px}
-  #interact{display:flex;align-items:center;justify-content:center;text-align:left;gap:7px;padding:0 9px;min-width:109px;height:51px;border:1px solid #f8ce9a;background:linear-gradient(135deg,#f4bc84,#dda26d);border-radius:5px;color:#28261e;box-shadow:0 4px 16px #1c211a74;font-size:13px;font-weight:800;transition:background .2s,box-shadow .2s}
-  #interact:hover{background:#ffcf99;box-shadow:0 0 18px #f4bc8470}
+  #interact{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 9px;min-width:109px;height:51px;border:1px solid #f8ce9a;background:linear-gradient(135deg,#f4bc84,#dda26d);border-radius:5px;color:#28261e;font-size:13px;font-weight:800}
   #interact .ico{width:18px;height:18px}
   #interact kbd{height:16px;min-width:16px;color:#31281c;border-color:#62472770;background:#4b33251a}
-  .command{position:absolute;right:calc(var(--edge) + env(safe-area-inset-right));bottom:calc(135px + env(safe-area-inset-bottom));width:min(243px,calc(100vw - 34px));background:#1d2821f5;border:1px solid var(--line);border-radius:7px;padding:10px;z-index:4;box-shadow:0 6px 24px #111a146d;pointer-events:auto}
-  .command header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-  .command header b{font-size:15px}
-  .command header button{width:25px;height:25px;padding:2px;box-shadow:none}
-  .command header .ico{width:14px;height:14px}
-  .command-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-  .command-grid button{display:flex;align-items:center;gap:6px;text-align:left;padding:6px;font-size:11px;color:#e4dcc3;white-space:nowrap;min-height:31px}
-  .command-grid .ico{width:14px;height:14px;color:#e5b17c}
-  #plan{position:absolute;bottom:clamp(149px,22vh,220px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;max-width:94vw;padding:5px;background:#1d2821f2;border:1px solid #e0c09968;border-radius:6px}
-  #planinfo{padding:0 6px;color:#f6d6ae;min-width:60px;font-size:12px}
-  #plan .keybtn{width:32px;height:30px}
-  #plan .confirm{width:auto;white-space:nowrap;padding:0 8px;background:#e5ae75;color:#241f17}
   #scrim{position:fixed;inset:0;z-index:6;background:#10171185;backdrop-filter:blur(3px);pointer-events:auto}
-  #modal{position:fixed;z-index:7;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 28px));max-height:min(760px,calc(100dvh - 38px));padding:0;background:#1b251e;color:var(--ink);border:1px solid #d5c29875;border-radius:9px;box-shadow:0 18px 70px #0d140cc7;display:flex;flex-direction:column;pointer-events:auto;animation:arrive .2s ease-out}
-  #modal[data-wide=true]{width:min(650px,calc(100vw - 28px))}
-  @keyframes arrive{from{opacity:0;transform:translate(-50%,-48%) scale(.99)}to{opacity:1;transform:translate(-50%,-50%)}}
-  .modal-head{padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#d2c19207}
+  #modal{position:fixed;z-index:7;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:min(520px,calc(100vw - 28px));max-height:min(760px,calc(100dvh - 38px));padding:0;background:#1b251e;color:var(--ink);border:1px solid #d5c29875;border-radius:9px;box-shadow:0 18px 70px #0d140cc7;display:flex;flex-direction:column;pointer-events:auto}
+  .modal-head{padding:16px 19px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
   .modal-head h2{font-size:25px;font-weight:700;line-height:1.1;margin-top:2px}
   .modal-head .eyebrow{color:var(--gold);font-size:9px}
-  #panelBody{padding:15px 19px 19px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#80785f #202b23;scrollbar-width:thin}
+  #panelBody{padding:15px 19px 19px;overflow:auto}
   #panelBody p{color:#ded9c4;line-height:1.5;margin:0 0 9px}
   #panelBody h3{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-family:var(--mono);color:#eebb87;margin:16px 0 6px}
   #panelBody h3:first-child{margin-top:0}
   .panel-actions{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-  .panel-actions button,.panel-btn{border:1px solid #e1ceb03c;background:#e4d7af0b;border-radius:5px;padding:7px 10px;color:#eadbc1;display:inline-flex;align-items:center;gap:6px;text-align:left;line-height:1.2;transition:background .2s,border-color .2s}
-  .panel-actions button:hover:not(:disabled),.panel-btn:hover:not(:disabled){background:#564932;border-color:#edbc865c}
+  .panel-actions button,.panel-btn{border:1px solid #e1ceb03c;background:#e4d7af0b;border-radius:5px;padding:7px 10px;color:#eadbc1;display:inline-flex;align-items:center;gap:6px}
   .panel-btn .ico,.panel-actions .ico{width:14px;height:14px;color:var(--gold)}
-  .panel-list{display:grid;margin-bottom:5px}
   .panel-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e5d7b822}
   .panel-row b{font-size:14px;font-weight:600;display:block}
-  .panel-row small{display:block;font-size:11px;color:#c0bca8;margin-top:3px;line-height:1.35}
-  .panel-row .panel-actions{justify-content:flex-end;margin:0;flex:none}
-  .panel-row .panel-btn{font-size:11px;flex:none}
+  .panel-row small{display:block;font-size:11px;color:#c0bca8;margin-top:3px}
   #storageSearch{width:100%;padding:8px;margin-bottom:10px;background:#111b16;border:1px solid var(--line);border-radius:5px;color:var(--ink);font:500 12px var(--ui)}
   #panelNote{color:#f3c99c;font:500 11px var(--mono);min-height:14px;margin:5px 19px 9px}
   #panelNote:empty{display:none}
+
+  @media (max-width: 760px){
+    :root{--edge:12px;--head:62px}
+    .mast{gap:6px}
+    .brand-mark{width:32px;height:32px}
+    .brand h1{font-size:17px;letter-spacing:.06em}
+    .brand p,.compass-wrap{display:none}
+    .mast-right{gap:6px}
+    #weather{padding:4px 6px;gap:5px}
+    #weather .ico{width:18px;height:18px}
+    #clockTime{font-size:12px}
+    .keybtn{width:34px;height:34px}
+
+    #messages{inset:calc(var(--head) + 8px) 12px auto;padding:0}
+    #toast.active{font-size:11px;padding:5px 9px}
+
+    .left-hud{
+      top:calc(var(--head) + 42px + env(safe-area-inset-top));
+      left:var(--edge);
+      width:min(196px,calc(56vw - var(--edge)));
+      gap:10px;
+    }
+    #zone{font-size:22px}
+    .vitals{padding:10px}
+    #questTitle{font-size:16px}
+
+    .right-hud{
+      top:calc(var(--head) + 42px + env(safe-area-inset-top));
+      right:var(--edge);
+      width:min(136px,calc(40vw - var(--edge)));
+    }
+    .map-open{font-size:11px;padding:5px 6px}
+    .map-open kbd{display:none}
+
+    .move{
+      left:var(--edge);
+      bottom:calc(82px + env(safe-area-inset-bottom));
+      grid-template-columns:68px auto;
+      gap:6px;
+    }
+    #joy{width:68px}
+    .move-keys{display:none}
+
+    .actions-hud{
+      right:var(--edge);
+      bottom:calc(82px + env(safe-area-inset-bottom));
+      gap:5px;
+    }
+    .field-row .keybtn{width:32px;height:32px}
+    .small-action{width:36px;height:42px}
+    #interact{min-width:86px;height:42px;font-size:12px;padding:0 7px}
+    #interact kbd{display:none}
+
+    .hotbar{
+      left:var(--edge);
+      right:var(--edge);
+      transform:none;
+      width:auto;
+      bottom:calc(10px + env(safe-area-inset-bottom));
+    }
+    .hotbar-head{display:none}
+    .slots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+    .slot{width:100%;height:54px;padding:12px 1px 4px}
+    .slot-label{font-size:8px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -194,36 +205,35 @@
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M3 21h18"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 15.2a9 9 0 0 1-11.9-12A9 9 0 1 0 20.7 15.2Z"/><path d="M17 3v4m-2-2h4m2.5 4v3M20 10.5h3"/></symbol>
-  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 15a4 4 0 1 1 1.6-7.7A6 6 0 0 1 18 9h.7a3.5 3.5 0 0 1 0 7H16M8 15l-2 4m6-4-2 5m6-2-1 3"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 15.2a9 9 0 0 1-11.9-12A9 9 0 1 0 20.7 15.2Z"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M5 15a4 4 0 1 1 1.6-7.7A6 6 0 0 1 18 9h.7a3.5 3.5 0 0 1 0 7H16M8 15l-2 4m6-4-2 5"/></symbol>
   <symbol id="i-storm" viewBox="0 0 24 24"><path d="M5 14a4 4 0 1 1 1.6-7.7A6 6 0 0 1 18 8h.7a3.5 3.5 0 0 1 0 7H16M12 11l-3 6h4l-2 5"/></symbol>
   <symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.5 4.3 10 2h4l.5 2.3 1.9 1.1 2.2-.7 2 3.4-1.7 1.6v2.7l1.7 1.6-2 3.4-2.2-.7-1.9 1.1-.5 2.2h-4l-.5-2.2-1.9-1.1-2.2.7-2-3.4 1.7-1.6V9.7L3.4 8.1l2-3.4 2.2.7Z" transform="translate(0 1)"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-journal" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2.5H3Zm18 0h-6a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2.5h5ZM6 8h3m-3 4h3m6-4h3m-3 4h3"/></symbol>
+  <symbol id="i-journal" viewBox="0 0 24 24"><path d="M3 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2.5H3Zm18 0h-6a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2.5h5Z"/></symbol>
   <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"/></symbol>
-  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3"/></symbol>
-  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c.5 4.6-3.7 5.7-3.4 9.1.1 1.5 1 1.8 1 1.8-2.9-.3-4.5-2.4-4.2-4.8C4.8 10 4 12.5 4 14a8 8 0 1 0 16 0c0-3.8-2.2-6.7-3.6-8.1.1 2-1.3 2.7-1.3 2.7.3-2.8-.6-4.9-2.1-6.6Z"/></symbol>
-  <symbol id="i-tent" viewBox="0 0 24 24"><path d="m2 20 10-16 10 16ZM10 2l2 2 2-2m-6 18 4-8 4 8"/></symbol>
-  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v2m-7 5h8"/><rect x="8" y="14" width="8" height="4" rx="1"/></symbol>
-  <symbol id="i-build" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V21H3Zm0 5.5h18M9 9v6m6 0v6M3 9h18"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M13 2c.5 4.6-3.7 5.7-3.4 9.1.1 1.5 1 1.8 1 1.8-2.9-.3-4.5-2.4-4.2-4.8C4.8 10 4 12.5 4 14a8 8 0 1 0 16 0c0-3.8-2.2-6.7-3.6-8.1Z"/></symbol>
+  <symbol id="i-tent" viewBox="0 0 24 24"><path d="m2 20 10-16 10 16Z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v2"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V21H3Zm0 5.5h18"/></symbol>
   <symbol id="i-craft" viewBox="0 0 24 24"><path d="m14 7 3-3 4 4-3 3m-4-4-2 2 4 4 2-2m-5 1-8 8-2-2 8-8"/></symbol>
-  <symbol id="i-dog" viewBox="0 0 24 24"><path d="M9.6 14.5c.8-1.8 3.8-1.8 4.8 0 1.2 2 4.5 2.2 4.5 4.7 0 1.8-2.8 2.1-4.3 1.3-1.5-.9-3.7-.9-5.2 0-1.5.8-4.3.5-4.3-1.3 0-2.5 3.3-2.7 4.5-4.7Z"/></symbol>
-  <symbol id="i-companion" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2Zm12-16a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v2h-3"/></symbol>
+  <symbol id="i-dog" viewBox="0 0 24 24"><circle cx="12" cy="13" r="6"/></symbol>
+  <symbol id="i-companion" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2"/></symbol>
   <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="m15 10 6-4v12l-6-4"/></symbol>
   <symbol id="i-tools" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-stance" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="m9 10 4-3 3 4 3 1m-9-2-2 5 5 2v4h5"/></symbol>
-  <symbol id="i-jump" viewBox="0 0 24 24"><path d="M5 17c0-7 4-11 12-11h3m-5-4 5 4-5 4M4 21h16"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.3 1.3 0 0 1 2.6 0v5-7a1.3 1.3 0 0 1 2.6 0v7-6a1.3 1.3 0 0 1 2.6 0v7-4a1.3 1.3 0 0 1 2.6 0v7c0 4-2 6-5 6-3.6 0-4.7-2.1-6.3-4l-3-3.5a1.4 1.4 0 0 1 2-2Z"/></symbol>
-  <symbol id="i-weapon" viewBox="0 0 24 24"><path d="m7 17 13-13m-6 2 6-2-2 6M4 14l6 6"/></symbol>
-  <symbol id="i-bow" viewBox="0 0 24 24"><path d="M4 6a13 13 0 0 1 14 14ZM8 15l11-11m-5 0h5v5"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><path d="M5 17c0-7 4-11 12-11h3m-5-4 5 4-5 4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6a1.3 1.3 0 0 1 2.6 0v5-7a1.3 1.3 0 0 1 2.6 0v7c0 4-2 6-5 6Z"/></symbol>
+  <symbol id="i-weapon" viewBox="0 0 24 24"><path d="m7 17 13-13m-6 2 6-2-2 6"/></symbol>
+  <symbol id="i-bow" viewBox="0 0 24 24"><path d="M4 6a13 13 0 0 1 14 14Z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 8 3v7c0 4-4 8-8 10-4-2-8-6-8-10V5c3 0 6-1 8-3Z"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
-  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></symbol>
-  <symbol id="i-food" viewBox="0 0 24 24"><path d="M13 6a5 5 0 0 1 7-2c2.5 1.6 3 5 .8 7.4-1.4 1.6-4 2.5-6.6 1.7l-4.7 4.7a2.5 2.5 0 0 1-3.4 3.1L5 19.6a2.5 2.5 0 0 1-2.3-4.3 2.8 2.8 0 0 1 3.5-.2l4.9-4.8A6 6 0 0 1 13 6Z"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
   <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 2c3.2 5 7 8.6 7 13a7 7 0 1 1-14 0c0-4.4 3.8-8 7-13Z"/></symbol>
 </svg>
 
-<main id="world" aria-label="Ember Reach game world"></main>
+<main id="world" aria-label="Ember Reach game world"><canvas id="bgCanvas"></canvas></main>
 <div id="shade" aria-hidden="true"></div>
 <div id="hud">
   <header class="mast">
@@ -240,7 +250,7 @@
     <section class="vitals" aria-label="Survivor vitals">
       <div class="profile"><div class="profile-mark"><svg class="ico" aria-hidden="true"><use href="#i-person"/></svg></div><div><div class="profile-name">Tester</div><span class="eyebrow">Survivor</span></div><button id="pill" data-a="open:skills" title="Survivor skills">LV 01</button></div>
       <div class="hp-row"><span>HEALTH</span><output id="hpText">100 / 100</output></div><div id="hp" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div>
-      <div id="needs"></div><div id="buffs"></div><button id="treat" class="outline" data-a="treat" hidden>Treat injury</button>
+      <button id="treat" class="outline" data-a="treat" hidden>Treat injury</button>
     </section>
     <section class="objective" aria-label="Current story objective">
       <div class="eyebrow"><span class="diamond"></span> Tracked objective</div>
@@ -252,44 +262,40 @@
 
   <aside class="right-hud" aria-label="Navigation">
     <div class="scanner-head"><span class="eyebrow">Terrain scanner</span><button id="range" class="toggle" data-a="range" title="Change radar range" aria-label="Change radar range">220 m</button></div>
-    <div class="dial"><canvas id="radar" width="300" height="300" tabindex="0" aria-label="Local radar; select a point to pin it, or press Enter for the world map"></canvas><span id="mapState">NORTH UP</span></div>
+    <div class="dial"><canvas id="radar" width="300" height="300" tabindex="0" aria-label="Local radar"></canvas><span id="mapState">NORTH UP</span></div>
     <button class="map-open" data-a="open:map"><svg class="ico" aria-hidden="true"><use href="#i-map"/></svg> World map <kbd>M</kbd></button>
   </aside>
 
-  <div id="messages"><div id="toast" role="status" aria-live="polite"></div><div id="hitPop" aria-hidden="true"></div><div id="perf" hidden></div></div>
-  <button id="context" data-a="interact" hidden><kbd>E</kbd><span><b id="contextName">Gather wood</b><small id="contextDetail">Driftwood</small></span></button>
-  <div id="o2" hidden>OXYGEN <span id="o2t"></span><div class="meter"><i id="o2f"></i></div></div>
-  <div id="plan" hidden><span id="planinfo"></span><button class="keybtn" data-a="rot" aria-label="Rotate blueprint" title="Rotate (Q)"><svg class="ico" aria-hidden="true"><use href="#i-rotate"/></svg></button><button class="keybtn confirm" data-a="confirm">Place <kbd>Enter</kbd></button><button class="keybtn" data-a="cancel" aria-label="Cancel blueprint" title="Cancel (Esc)"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="messages"><div id="toast" role="status" aria-live="polite"></div></div>
 
-  <div class="move"><div id="joy" aria-label="Movement joystick"><div id="knob"><svg class="ico" aria-hidden="true"><use href="#i-move"/></svg></div></div><div class="move-info"><div class="eyebrow move-keys"><kbd>WASD</kbd> Move</div><button id="auto" class="toggle" data-a="auto" title="Cycle auto-gather and auto-hunt">Auto: off</button></div></div>
+  <div class="move"><div id="joy" aria-label="Movement joystick"><div id="knob"><svg class="ico" aria-hidden="true"><use href="#i-move"/></svg></div></div><div class="move-info"><div class="eyebrow move-keys"><kbd>WASD</kbd> Move</div><button id="auto" class="toggle" data-a="auto">Auto: off</button></div></div>
   <section class="hotbar" aria-label="Field kit">
     <div class="eyebrow hotbar-head">Field kit</div>
     <div class="slots">
-      <button class="slot" id="food" data-a="use:food" title="Eat food (1)"><kbd>1</kbd><output>2</output><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg><span class="slot-label">Food</span></button>
-      <button class="slot" id="water" data-a="use:water" title="Drink water (2)"><kbd>2</kbd><output>2</output><svg class="ico" aria-hidden="true"><use href="#i-water"/></svg><span class="slot-label">Water</span></button>
-      <button class="slot" id="campfire" data-a="place:campfire" title="Campfire blueprint (3)"><kbd>3</kbd><output>0</output><svg class="ico" aria-hidden="true"><use href="#i-fire"/></svg><span class="slot-label">Campfire</span></button>
-      <button class="slot" id="shelter" data-a="place:shelter" title="Shelter blueprint (4)"><kbd>4</kbd><output>0</output><svg class="ico" aria-hidden="true"><use href="#i-tent"/></svg><span class="slot-label">Shelter</span></button>
-      <button class="slot" id="bag" data-a="open:bag" title="Backpack (Tab)"><kbd>Tab</kbd><output>4</output><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="slot-label">Backpack</span></button>
-      <button class="slot" data-a="open:craft" title="Crafting (K)"><kbd>K</kbd><svg class="ico" aria-hidden="true"><use href="#i-craft"/></svg><span class="slot-label">Craft</span></button>
-      <button class="slot builder" data-a="open:build" title="Build (B)"><kbd>B</kbd><svg class="ico" aria-hidden="true"><use href="#i-build"/></svg><span class="slot-label">Build</span></button>
+      <button class="slot" id="food" data-a="use:food"><kbd>1</kbd><output>2</output><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg><span class="slot-label">Food</span></button>
+      <button class="slot" id="water" data-a="use:water"><kbd>2</kbd><output>2</output><svg class="ico" aria-hidden="true"><use href="#i-water"/></svg><span class="slot-label">Water</span></button>
+      <button class="slot" id="campfire" data-a="place:campfire"><kbd>3</kbd><output>0</output><svg class="ico" aria-hidden="true"><use href="#i-fire"/></svg><span class="slot-label">Campfire</span></button>
+      <button class="slot" id="shelter" data-a="place:shelter"><kbd>4</kbd><output>0</output><svg class="ico" aria-hidden="true"><use href="#i-tent"/></svg><span class="slot-label">Shelter</span></button>
+      <button class="slot" id="bag" data-a="open:bag"><kbd>Tab</kbd><output>4</output><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="slot-label">Backpack</span></button>
+      <button class="slot" data-a="open:craft"><kbd>K</kbd><svg class="ico" aria-hidden="true"><use href="#i-craft"/></svg><span class="slot-label">Craft</span></button>
+      <button class="slot builder" data-a="open:build"><kbd>B</kbd><svg class="ico" aria-hidden="true"><use href="#i-build"/></svg><span class="slot-label">Build</span></button>
     </div>
   </section>
 
   <section class="actions-hud" aria-label="Field controls">
     <div class="field-row">
-      <button class="keybtn" id="dogBtn" data-a="commands:dog" aria-label="Dog commands" aria-expanded="false" title="Dog commands"><svg class="ico" aria-hidden="true"><use href="#i-dog"/></svg></button>
-      <button class="keybtn" id="lyraBtn" data-a="commands:lyra" aria-label="Lyra commands" aria-expanded="false" title="Lyra commands"><svg class="ico" aria-hidden="true"><use href="#i-companion"/></svg></button>
-      <button class="keybtn" data-a="cam" aria-label="Change camera" title="Change camera (V)"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg></button>
-      <button class="keybtn" id="wpnBtn" data-a="weapon" aria-label="Cycle weapon" title="Cycle weapon (T)"><svg class="ico" aria-hidden="true"><use id="wpnIcon" href="#i-hand"/></svg></button>
-      <button class="keybtn" id="toolsBtn" data-a="commands:tools" aria-label="Field tools" aria-expanded="false" title="Field tools"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg></button>
+      <button class="keybtn" data-a="open:bag" aria-label="Dog commands"><svg class="ico" aria-hidden="true"><use href="#i-dog"/></svg></button>
+      <button class="keybtn" data-a="open:journal" aria-label="Companion"><svg class="ico" aria-hidden="true"><use href="#i-companion"/></svg></button>
+      <button class="keybtn" data-a="weather" aria-label="Camera"><svg class="ico" aria-hidden="true"><use href="#i-cam"/></svg></button>
+      <button class="keybtn" id="wpnBtn" data-a="weapon" aria-label="Cycle weapon"><svg class="ico" aria-hidden="true"><use id="wpnIcon" href="#i-hand"/></svg></button>
+      <button class="keybtn" data-a="open:craft" aria-label="Field tools"><svg class="ico" aria-hidden="true"><use href="#i-tools"/></svg></button>
     </div>
     <div class="action-row">
-      <button class="small-action" id="sneak" data-a="sneak" title="Toggle sneak (C)" aria-pressed="false"><kbd>C</kbd><svg class="ico" aria-hidden="true"><use href="#i-stance"/></svg><span>Stand</span></button>
-      <button class="small-action" data-a="jump" title="Jump (Space)"><svg class="ico" aria-hidden="true"><use href="#i-jump"/></svg><span>Jump</span></button>
-      <button id="interact" data-a="interact" title="Interact (E)"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg> Interact <kbd>E</kbd></button>
+      <button class="small-action" id="sneak" data-a="sneak" aria-pressed="false"><kbd>C</kbd><svg class="ico" aria-hidden="true"><use href="#i-stance"/></svg><span>Stand</span></button>
+      <button class="small-action" data-a="jump"><svg class="ico" aria-hidden="true"><use href="#i-jump"/></svg><span>Jump</span></button>
+      <button id="interact" data-a="interact"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg> Interact <kbd>E</kbd></button>
     </div>
   </section>
-  <section id="command" class="command" aria-label="Field commands" hidden></section>
 </div>
 
 <div id="scrim" hidden></div>
@@ -306,8 +312,6 @@ const $ = id => document.getElementById(id);
 const TAU = Math.PI * 2, PI = Math.PI;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const owns = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
-const mix = (a, b, t) => a + (b - a) * t;
-const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const hash = (x, z) => { const m = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return m - Math.floor(m); };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const angle = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
@@ -320,61 +324,36 @@ const PLACES = [
   {n:'Fallen Colossus',z:'Central Timberland',x:0,y:100},
   {n:'Red Spire',z:'West Quarry',x:-750,y:0},
   {n:'Sunken Lighthouse',z:'East Marsh',x:750,y:80},
-  {n:'Summit Radio Mast',z:'North Peak',x:0,y:-750},
-  {n:'Forgotten Village',z:'Forgotten Island',x:1900,y:250},
-  {n:'Ember Quarry',z:'Ashen Highlands',x:200,y:-1950},
-  {n:'Research Station',z:'Research Zone',x:-1900,y:-250},
-  {n:'The Ember Stone',z:'Outer Reach',x:-1500,y:1700}
+  {n:'Summit Radio Mast',z:'North Peak',x:0,y:-750}
 ];
-const placePoint = i => ({x: PLACES[i].x, z: PLACES[i].y});
 const RECIPES = {
-  campfire:{wood:5,stone:2},shelter:{wood:12,fiber:6},kennel:{wood:8,fiber:4},stable:{wood:16,fiber:6},axe:{wood:4,stone:4,fiber:2},
+  campfire:{wood:5,stone:2},shelter:{wood:12,fiber:6},axe:{wood:4,stone:4,fiber:2},
   workbench:{wood:10,stone:5},storage:{wood:8,fiber:3},bandage:{fiber:3},remedy:{berry:3,fiber:2},splint:{wood:2,fiber:2},
-  spear:{wood:4,stone:1,fiber:2},bow:{wood:5,fiber:4},arrow:{wood:2,fiber:1},farm:{wood:6,fiber:4},raft:{wood:12,fiber:6},boat:{wood:30,fiber:12,stone:6},ironaxe:{ore:6,wood:4,fiber:2},
-  wall:{wood:4,stone:2},floor:{wood:3},door:{wood:5,fiber:2},fence:{wood:2,fiber:1},gate:{wood:4,fiber:2},watchtower:{wood:20,stone:10,fiber:6}
+  spear:{wood:4,stone:1,fiber:2},bow:{wood:5,fiber:4},arrow:{wood:2,fiber:1},farm:{wood:6,fiber:4},raft:{wood:12,fiber:6},boat:{wood:30,fiber:12,stone:6},ironaxe:{ore:6,wood:4,fiber:2}
 };
-const STRUCT = {
-  campfire:{r:.9,t:3},shelter:{r:1.3,t:6},kennel:{r:1.3,t:4},stable:{r:2.4,t:7},storage:{r:.8,t:4},workbench:{r:1.1,t:5},farm:{r:1.3,t:4},
-  wall:{r:1.2,t:2.5},floor:{r:1.4,t:2},door:{r:1.2,t:3},fence:{r:1,t:2},gate:{r:1.2,t:2.5},watchtower:{r:1.9,t:9}
-};
+const STRUCT = {campfire:{r:.9,t:3},shelter:{r:1.3,t:6},storage:{r:.8,t:4},workbench:{r:1.1,t:5},farm:{r:1.3,t:4}};
 const ITEM = {
-  wood:['Wood','Building material. Gather driftwood or chop trees.'],stone:['Stone','Used for tools and fire rings.'],fiber:['Fiber','Plant fibers for repairs, shelters and cord.'],
-  berry:['Berries','Food. Restores 12 hunger.'],water:['Water','Drink. Restores 35 thirst.'],meat:['Meat','Raw. Cook at a campfire.'],fish:['Fish','Raw. Cook at a campfire.'],
-  cooked:['Cooked food','A meal restores 45 hunger.'],axe:['Stone axe','Longer gathering reach and triple yield.'],ironaxe:['Iron axe','Reach 8 m. Yield 5 per resource node.'],
-  ore:['Warm ore','Mined in the Ashen Highlands.'],raft:['Raft','Face open water and interact at the shoreline to launch.'],boat:['Boat','Faster than a raft. Launch from the shoreline.'],
-  bandage:['Bandage','Stops bleeding.'],remedy:['Remedy','Treats infection.'],splint:['Splint','Treats a sprain.'],spear:['Spear','Melee weapon with durability. Requires a workbench.'],
-  bow:['Bow','Ranged weapon using arrows. Requires a workbench.'],arrow:['Arrows','Ammo for the bow. Crafted in bundles of 5.'],farm:['Farm plot','Plant and harvest berries.'],floor:['Floor','A flat wooden platform.']
+  wood:['Wood','Building material.'],stone:['Stone','Used for tools.'],fiber:['Fiber','Plant fibers.'],
+  berry:['Berries','Food. +12 hunger.'],water:['Water','Drink. +35 thirst.'],meat:['Meat','Raw.'],fish:['Fish','Raw.'],cooked:['Cooked food','+45 hunger.'],
+  spear:['Spear','Melee weapon with durability.'],bow:['Bow','Ranged weapon using arrows.'],arrow:['Arrows','Crafted in bundles of 5.']
 };
 const itemName = k => ITEM[k]?.[0] || title(k);
-const materialText = (recipe, cost = n => n) => Object.entries(recipe).map(([k, q]) => `${cost(q)} ${k}`).join(', ');
-const GROW = 150, UP = {wood:6,stone:8}, SEA_LIMIT = 2490;
+const materialText = recipe => Object.entries(recipe).map(([k, q]) => `${q} ${k}`).join(', ');
+const GROW = 150, SEA_LIMIT = 2490;
 const MAIN = [['Gather wood','Collect 8 wood in South Cove.'],['Craft campfire','Build a campfire (5 wood, 2 stone).']];
-const SIDE = [['Catch 3 fish','Catch 3 fish.'],['Cook a meal','Cook and collect food at a campfire.']];
-const GUIDE = {wood:['Pine','Hardy conifers.'],stone:['Grey stone','Hard rock.'],berry:['Ember berry','Tart red berries.'],fiber:['Marsh fiber','Strong strands.'],ore:['Warm ore','Holds heat.'],deer:['Red deer','Skittish.'],fish:['Cove fish','Takes bait.']};
-const PERKS = [
-  ['swift_stride','Swift Stride','+12% movement speed',1],['iron_lungs','Iron Lungs','-18% hunger and thirst drain',1],['keen_edge','Keen Edge','+25% damage to predators',1],
-  ['field_crafter','Field Crafter','-20% cooking time',2],['master_builder','Master Builder','-15% building cost',2],['deep_diver','Deep Diver','+35% oxygen',2]
-];
+const PERKS = [['swift_stride','Swift Stride','+12% movement speed',1],['keen_edge','Keen Edge','+25% damage to predators',1]];
 const xpNeed = l => Math.round(100 * 1.35 ** (l - 1));
-const WEAPONS = {
-  fists:{name:'Fists',icon:'hand',dmg:18,range:3.8,meat:2},
-  spear:{name:'Spear',icon:'weapon',dmg:42,range:8.5,meat:3},
-  bow:{name:'Bow',icon:'bow',dmg:55,range:28,meat:4}
-};
+const WEAPONS = {fists:{name:'Fists',icon:'hand',dmg:18,range:3.8,meat:2},spear:{name:'Spear',icon:'weapon',dmg:42,range:8.5,meat:3},bow:{name:'Bow',icon:'bow',dmg:55,range:28,meat:4}};
 const MAX_DURABILITY = {spear:45,bow:60};
 const SPAWN = {x:0,z:940};
-const START_YAW = PI * .745, FX = Math.sin(START_YAW), FZ = -Math.cos(START_YAW);
-const bell = (v, m, w) => Math.exp(-(((v - m) / w) ** 2));
-const nearPlace = (x, z, i, r) => bell(x, PLACES[i].x, r) * bell(z, PLACES[i].y, r);
-function noise(x, z) {
-  const a = Math.floor(x), b = Math.floor(z), u = smooth(0, 1, x - a), v = smooth(0, 1, z - b);
-  return mix(mix(hash(a, b), hash(a + 1, b), u), mix(hash(a, b + 1), hash(a + 1, b + 1), u), v);
-}
-function height(x, z) {
-  let h = 4 + noise(x / 190, z / 190) * 17 + noise(x / 60, z / 60) * 5 + nearPlace(x, z, 4, 249) * 138;
-  h = mix(h, -17, smooth(883, 1200, Math.hypot(x, z)));
-  return mix(h, -17, smooth(1232, 1280, Math.max(Math.abs(x), Math.abs(z))));
-}
+const SAVE = 'test1.v5', SAVE_LIMIT = 1600000;
+const items = [...new Set(['wood','stone','berry','fiber','water','meat','fish','cooked','ore',...Object.keys(RECIPES)])];
+const blankInv = () => Object.fromEntries(items.map(k => [k, 0]));
+const object = o => o !== null && typeof o === 'object' && !Array.isArray(o);
+const finite = (n, fallback = 0) => typeof n === 'number' && Number.isFinite(n) ? n : fallback;
+const quantity = value => clamp(Math.floor(finite(value)), 0, 100000);
+const point = (p, base) => object(p) && Number.isFinite(p.x) && Number.isFinite(p.z) ? {x: clamp(p.x, -SEA_LIMIT, SEA_LIMIT), z: clamp(p.z, -SEA_LIMIT, SEA_LIMIT)} : {x: base.x, z: base.z};
+const height = (x, z) => 4 + Math.sin(x / 120) * 3 + Math.cos(z / 120) * 3;
 const FW = 5200, FOG = new Uint8Array(64 * 64);
 function fogReveal(x, z, r) {
   const w = FW / 64, a = clamp(Math.floor((x - r + FW / 2) / w), 0, 63), b = clamp(Math.floor((x + r + FW / 2) / w), 0, 63);
@@ -384,96 +363,55 @@ function fogReveal(x, z, r) {
 const fogEncode = () => Array.from(FOG, v => String(v)).join('');
 function fogLoad(raw) { FOG.fill(0); if (typeof raw === 'string' && raw.length === FOG.length) for (let i = 0; i < raw.length; i++) FOG[i] = raw[i] === '9' ? 9 : 0; }
 
-const SAVE = 'test1.v5', SAVE_LIMIT = 1600000;
-const items = [...new Set(['wood','stone','berry','fiber','water','meat','fish','cooked','ore',...Object.keys(RECIPES)])];
-const blankInv = () => Object.fromEntries(items.map(k => [k, 0]));
-const object = o => o !== null && typeof o === 'object' && !Array.isArray(o);
-const finite = (n, fallback = 0) => typeof n === 'number' && Number.isFinite(n) ? n : fallback;
-const quantity = value => clamp(Math.floor(finite(value)), 0, 100000);
-const point = (p, base) => object(p) && Number.isFinite(p.x) && Number.isFinite(p.z) ? {x: clamp(p.x, -SEA_LIMIT, SEA_LIMIT), z: clamp(p.z, -SEA_LIMIT, SEA_LIMIT)} : {x: base.x, z: base.z};
-const yawAtSpawn = Math.atan2(FX, FZ);
 const initial = () => ({
-  v: 5, ...SPAWN, ry: yawAtSpawn, base: {...SPAWN, set: false}, pin: null, weapon: 'fists', durability: {spear: 0, bow: 0},
-  xp: 0, level: 1, sp: 0, perks: [], looted: [], oxygen: 100, fog: '', photos: {}, guide: [], docs: [],
-  hp: 100, stamina: 100, energy: 100, hunger: 100, thirst: 100, warmth: 100, bleed: 0, sprain: 0, infection: 0,
-  time: 9, rain: false, storm: false, under: false, ending: false,
-  found: [], done: [], built: [], inv: {...blankInv(), berry: 2, water: 2},
-  stats: {fish: 0, meat: 0, deer: 0, crops: 0, cooked: 0, boat: 0, iron: 0},
-  pot: null, rotMeat: 0, rotFish: 0, rotCooked: 0,
-  boat: null, sail: false, car: {x: 14, z: 938, ry: PI}, drive: false, bike: {x: -8, z: 938, ry: PI}, ride: false, horse: {x: -20, z: 936, ry: PI}, canter: false, fly: false, flyY: 0,
-  dog: {x: -3, z: 942, ry: yawAtSpawn, mode: 'heel', stayX: 0, stayZ: 940},
-  partner: {x: -6, z: 932, ry: yawAtSpawn, mode: 'follow', careCd: 0, hp: 100}
+  v: 5, ...SPAWN, ry: 0, weapon: 'fists', durability: {spear: 0, bow: 0},
+  xp: 0, level: 1, sp: 0, perks: [], found: [], done: [], built: [],
+  inv: {...blankInv(), berry: 2, water: 2}, hp: 100, bleed: 0, sprain: 0, infection: 0, time: 9, rain: false, storm: false
 });
 function closest(list, p, reach = Infinity, accept = () => true) {
   let best = null, d = reach;
   for (const a of list) { if (!accept(a)) continue; const m = distance(a, p); if (m < d) { d = m; best = a; } }
   return best;
 }
-function creatures() {
-  return Array.from({length: 6}, (_, i) => {
-    const p = PLACES[i % 2];
-    return {kind: 'deer', x: p.x + (hash(i, 2) - .5) * 120, z: p.y - 30 - hash(i, 3) * 60, hp: 80, maxHp: 80, dmg: 0, dir: hash(i, 4) * TAU, ry: 0, dead: 0, roam: 0, flee: 0, cd: 0, moving: false};
-  });
-}
 
 class Game {
   constructor() {
-    this.s = initial(); this.now = 0; this.worldTime = 120; this.msg = ''; this.hit = ''; this.dirty = true;
-    this.nodes = Array.from({length: 40}, (_, i) => {
-      const p = PLACES[i % 5], a = hash(i, 1) * TAU, r = 12 + hash(i, 2) * 50;
+    this.s = initial(); this.now = 0; this.msg = '';
+    this.nodes = Array.from({length: 32}, (_, i) => {
+      const p = PLACES[i % 5], a = hash(i, 1) * TAU, r = 14 + hash(i, 2) * 55;
       return {type: ['wood','stone','berry','fiber'][i % 4], x: p.x + Math.cos(a) * r, z: p.y + Math.sin(a) * r, until: 0};
     });
-    this.trees = Array.from({length: 60}, (_, i) => {
-      const p = PLACES[i % 5], a = hash(i, 5) * TAU, r = 14 + hash(i, 6) * 80;
+    this.trees = Array.from({length: 48}, (_, i) => {
+      const p = PLACES[i % 5], a = hash(i, 5) * TAU, r = 18 + hash(i, 6) * 80;
       return {kind: ['pine','birch','ember'][i % 3], x: p.x + Math.cos(a) * r, z: p.y + Math.sin(a) * r, hp: 3, until: 0, size: .8 + hash(i, 7) * .5};
     });
-    this.wrecks = [];
-    this.bots = [];
-    this.animals = creatures();
-    this.vault = [0, 0, 0];
+    this.animals = [{kind: 'deer', x: 18, z: 928, hp: 80, maxHp: 80, dmg: 0, dead: 0}];
   }
   say(msg) { this.msg = msg; }
-  pop(msg) { this.hit = msg; }
   near(o, r) { return distance(this.s, o) < r; }
   mission(n) { if (!this.s.done.includes(n)) { this.s.done.push(n); this.say('Objective complete: ' + n); } }
-  note(k) { if (GUIDE[k] && !this.s.guide.includes(k)) this.s.guide.push(k); }
-  perk(k) { return this.s.perks.includes(k); }
-  xp(n) { const s = this.s; s.xp += n; while (s.level < 80 && s.xp >= xpNeed(s.level)) { s.xp -= xpNeed(s.level); s.level++; s.sp++; } }
-  cost(q) { return Math.max(1, Math.round(q * (this.perk('master_builder') ? .85 : 1))); }
-  maxO2() { return this.perk('deep_diver') ? 135 : 100; }
   ready(b) { return b.p >= 1 && b.hp > 0; }
   builtNear(k, r = 5) { return this.s.built.find(b => b.k === k && this.ready(b) && this.near(b, r)); }
   ownedWeapons() { return Object.keys(WEAPONS).filter(k => k === 'fists' || this.s.inv[k] > 0); }
   activeWeapon() { if (!this.ownedWeapons().includes(this.s.weapon)) this.s.weapon = 'fists'; return WEAPONS[this.s.weapon]; }
   cycleWeapon() { const a = this.ownedWeapons(); this.s.weapon = a[(a.indexOf(this.s.weapon) + 1) % a.length]; this.say('Equipped ' + this.activeWeapon().name + '.'); }
   medicines() { return [['bleed','bandage'],['infection','remedy'],['sprain','splint']].filter(([k]) => this.s[k] > 0); }
-  treat() { const need = this.medicines(), available = need.find(([, med]) => this.s.inv[med] > 0); if (available) this.eat(available[1]); else if (need.length) this.say('Craft a ' + need[0][1] + ' first.'); }
-  gatherTarget() {
-    const i = this.s.inv, reach = i.ironaxe ? 8 : i.axe ? 6 : 4, ready = a => a.until <= this.now;
-    const n = closest(this.nodes, this.s, reach - .1, ready), t = closest(this.trees, this.s, reach, ready);
-    return n && (!t || distance(n, this.s) < distance(t, this.s)) ? n : t;
-  }
-  gather(a = this.gatherTarget()) {
-    if (!a) return false;
-    const i = this.s.inv;
-    if (a.kind) {
-      a.hp -= i.ironaxe ? 3 : i.axe ? 2 : 1;
-      if (a.hp > 0) { this.say(`Chopping ${a.kind}: ${a.hp} hit${a.hp === 1 ? '' : 's'} left.`); return true; }
-      a.hp = 3; a.until = this.now + 90;
-      const w = (i.ironaxe ? 6 : i.axe ? 4 : 2) + (Math.random() * 2 | 0), f = 1 + (Math.random() * 2 | 0);
-      i.wood += w; i.fiber += f; this.note('wood'); this.say(`Chopped ${a.kind}: +${w} wood, +${f} fiber.`);
-    } else {
-      a.until = this.now + 60;
-      const q = i.ironaxe ? 5 : i.axe ? 3 : 1;
-      i[a.type] += q; this.note(a.type); this.say(`Gathered +${q} ${a.type}.`);
-    }
-    if (i.wood >= 8) this.mission('Gather wood');
+  treat() { const need = this.medicines(), av = need.find(([, m]) => this.s.inv[m] > 0); if (av) this.eat(av[1]); }
+  gather() {
+    const reach = this.s.inv.ironaxe ? 8 : this.s.inv.axe ? 6 : 4;
+    const n = closest(this.nodes, this.s, reach, a => a.until <= this.now);
+    if (!n) return false;
+    n.until = this.now + 60;
+    const q = this.s.inv.ironaxe ? 5 : this.s.inv.axe ? 3 : 1;
+    this.s.inv[n.type] += q;
+    if (this.s.inv.wood >= 8) this.mission('Gather wood');
+    this.say(`Gathered +${q} ${n.type}.`);
     return true;
   }
   craft(k) {
     const recipe = RECIPES[k], i = this.s.inv;
     if (!recipe || STRUCT[k]) return false;
-    if (['spear','bow','ironaxe','boat'].includes(k) && !this.builtNear('workbench', 8)) { this.say('You need a finished workbench nearby.'); return false; }
+    if (['spear','bow','ironaxe','boat'].includes(k) && !this.builtNear('workbench', 8)) { this.say('Workbench required nearby.'); return false; }
     if (Object.entries(recipe).some(([r, q]) => i[r] < q)) { this.say('Need ' + materialText(recipe) + '.'); return false; }
     for (const r in recipe) i[r] -= recipe[r];
     if (k === 'arrow') { i.arrow += 5; this.say('Crafted 5 arrows.'); }
@@ -489,25 +427,19 @@ class Game {
   }
   eat(k) {
     const s = this.s, i = s.inv, cure = {bandage:'bleed',remedy:'infection',splint:'sprain'}[k];
-    if (!i[k]) return this.say('No ' + itemName(k).toLowerCase() + ' available.');
-    if (cure) { if (!s[cure]) return this.say('You do not need that now.'); i[k]--; s[cure] = 0; return this.say('Treated with ' + k + '.'); }
-    if (!['berry','water','cooked','meat','fish'].includes(k)) return;
-    i[k]--;
-    if (k === 'water') { s.thirst = Math.min(100, s.thirst + 35); return this.say('Drank water. +35 thirst.'); }
-    const n = k === 'cooked' ? 45 : 12; s.hunger = Math.min(100, s.hunger + n); this.say('Ate ' + itemName(k).toLowerCase() + '. +' + n + ' hunger.');
+    if (!i[k]) return;
+    if (cure) { if (!s[cure]) return; i[k]--; s[cure] = 0; this.say('Treated with ' + k + '.'); return; }
+    if (k === 'water') { i.water--; this.say('Drank water.'); return; }
+    if (k === 'berry' || k === 'cooked') { i[k]--; this.say('Ate ' + itemName(k).toLowerCase() + '.'); }
   }
   use(k) {
-    if (k === 'water') { if (!this.s.inv.water) return this.say('No water.'); this.eat('water'); }
+    if (k === 'water') { if (this.s.inv.water) this.eat('water'); else this.say('No water.'); }
     else { const f = ['cooked','berry'].find(a => this.s.inv[a] > 0); if (f) this.eat(f); else this.say('No food.'); }
   }
   attack(a, source = 'player') {
-    const s = this.s, w = this.activeWeapon(), pred = !!a.dmg;
-    if (source === 'player' && s.weapon === 'bow' && s.inv.arrow <= 0) {
-      this.say('Out of arrows. Craft more (2 wood, 1 fiber for 5).');
-      return;
-    }
-    const dmg = source === 'dog' ? 15 : source === 'lyra' ? 12 : Math.round(w.dmg * (pred && this.perk('keen_edge') ? 1.25 : 1));
-    a.hp -= dmg;
+    const s = this.s, w = this.activeWeapon();
+    if (source === 'player' && s.weapon === 'bow' && s.inv.arrow <= 0) { this.say('Out of arrows.'); return; }
+    a.hp -= w.dmg;
     if (source === 'player') {
       s.ry = angle(s, a);
       if (s.weapon === 'bow') s.inv.arrow = Math.max(0, s.inv.arrow - 1);
@@ -523,21 +455,9 @@ class Game {
         }
       }
     }
-    this.pop('-' + dmg + ' HP');
-    if (a.hp <= 0) { a.dead = this.now + 60; s.inv.meat += w.meat; this.say(`${title(a.kind)} taken down / +${w.meat} meat.`); }
+    if (a.hp <= 0) { a.dead = this.now + 60; s.inv.meat += w.meat; this.say(`${title(a.kind)} taken down.`); }
   }
-  tick(dt, env) {
-    const s = this.s; this.now += dt;
-    for (const b of s.built) {
-      if (b.p < 1 && this.near(b, 10)) b.p = Math.min(1, b.p + dt / STRUCT[b.k].t);
-      if (b.grow != null && this.ready(b)) b.grow += dt * (s.rain ? 2 : 1);
-    }
-    s.time = (s.time + dt / 25) % 24;
-    if (env.submerged) s.oxygen = Math.max(0, s.oxygen - dt * 3.2);
-    else s.oxygen = Math.min(this.maxO2(), s.oxygen + dt * 10);
-  }
-  tickWildlife() {}
-  tickFriends() {}
+  tick(dt) { this.now += dt; this.s.time = (this.s.time + dt / 25) % 24; }
   valid(d) { return object(d) && [4, 5].includes(d.v) && Number.isFinite(d.x) && Number.isFinite(d.z) && object(d.inv) && ['built','found','done'].every(k => Array.isArray(d[k])); }
   migrate(d) {
     if (!this.valid(d)) return null;
@@ -552,10 +472,7 @@ class Game {
     }
     return out;
   }
-  pack() {
-    const timer = n => Math.max(0, Math.round(n.until - this.now));
-    return {...this.s, fog: fogEncode(), world: {nodes: this.nodes.map(timer), trees: this.trees.map(timer), wrecks: this.wrecks.map(timer), vault: [...this.vault]}};
-  }
+  pack() { return {...this.s, fog: fogEncode()}; }
   apply(d) {
     d = this.migrate(d); if (!d) return false;
     const base = initial(), n = {...base, ...point(d, SPAWN)};
@@ -569,18 +486,16 @@ class Game {
       k: b.k, ...point(b, SPAWN), rot: finite(b.rot) % TAU, p: clamp(finite(b.p, 1), 0, 1), hp: clamp(finite(b.hp, 100), 0, 100), lv: b.lv === 2 ? 2 : 1,
       ...(b.k === 'storage' ? {inv: Object.fromEntries(items.map(k => [k, quantity(b.inv?.[k])]).filter(([, q]) => q > 0))} : {})
     }));
-    Object.assign(this.s, n); fogLoad(d.fog); this.dirty = true; return true;
+    Object.assign(this.s, n); fogLoad(d.fog); return true;
   }
-  read(key) {
-    try { const raw = localStorage.getItem(key); if (!raw || raw.length > SAVE_LIMIT) return null; const d = JSON.parse(raw); return this.valid(d) ? d : null; } catch { return null; }
-  }
+  read(key) { try { const raw = localStorage.getItem(key); if (!raw || raw.length > SAVE_LIMIT) return null; const d = JSON.parse(raw); return this.valid(d) ? d : null; } catch { return null; } }
   boot() {
     try {
-      const raw = localStorage.getItem(SAVE), d = this.read(SAVE);
+      const d = this.read(SAVE);
       if (d) { this.apply(d); return; }
       const legacy = this.read('test1.v4');
       if (legacy && this.apply(legacy)) { this.save(); this.say('Migrated v4 save to v5.'); }
-    } catch { this.say('Browser storage is unavailable.'); }
+    } catch {}
   }
   save() {
     try {
@@ -631,7 +546,7 @@ const panels = {
   journal: () => '<h3>Objectives</h3>' + MAIN.map(([t, d]) => row(t, d, s.done.includes(t) ? 'Done' : 'Open')).join(''),
   skills: () => '<h3>Perks</h3>' + PERKS.map(([, n, d]) => row(n, d, '')).join(''),
   map: () => `<p>Position: ${Math.round(s.x)}, ${Math.round(s.z)}</p>`,
-  build: () => '<p>Place a storage crate near you via console or craft supplies to test storage.</p>'
+  build: () => '<p>Use storage crates or workbench recipes from Craft.</p>'
 };
 
 function show(k, refresh = false) {
@@ -688,6 +603,9 @@ function syncHud() {
   $('clockTime').textContent = `${fmt(s.time)}:${fmt((s.time % 1) * 60)}`;
   $('wpnIcon').setAttribute('href', `#i-${game.activeWeapon().icon}`);
   $('treat').hidden = game.medicines().length === 0;
+  $('food').querySelector('output').textContent = s.inv.berry + s.inv.cooked;
+  $('water').querySelector('output').textContent = s.inv.water;
+  $('bag').querySelector('output').textContent = items.reduce((a, k) => a + s.inv[k], 0);
   toast(game.msg);
 }
 
@@ -697,6 +615,9 @@ function runAction(act) {
   if (act.startsWith('open:')) return show(act.slice(5));
   if (act === 'selftest') return runSelfTest();
   if (act === 'save') { $('panelNote').textContent = game.save() ? `Saved to ${SAVE}.` : 'Save failed.'; return; }
+  if (act === 'weather') { s.rain = !s.rain; game.say(s.rain ? 'Rain moved in.' : 'Clear skies.'); syncHud(); return; }
+  if (act === 'sneak') { const el = $('sneak'); const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on)); el.querySelector('span').textContent = on ? 'Sneak' : 'Stand'; return; }
+  if (act.startsWith('use:')) { game.use(act.slice(4)); syncHud(); return; }
   if (act.startsWith('equip:')) { const k = act.slice(6); if (game.ownedWeapons().includes(k)) { s.weapon = k; if (MAX_DURABILITY[k] && !s.durability[k]) s.durability[k] = MAX_DURABILITY[k]; game.say('Equipped ' + WEAPONS[k].name + '.'); } return show('bag', true); }
   if (act.startsWith('eat:')) { game.eat(act.slice(4)); return show('bag', true); }
   if (act.startsWith('drop:')) { const k = act.slice(5); if (s.inv[k] > 0) s.inv[k]--; return show('bag', true); }
@@ -727,12 +648,36 @@ document.addEventListener('input', e => {
 });
 addEventListener('pagehide', () => { try { speechSynthesis.cancel(); } catch {} game.save(); });
 
+const bg = $('bgCanvas'), bctx = bg.getContext('2d');
 const radar = $('radar'), rctx = radar.getContext('2d');
 let last = performance.now();
+
+function drawBackdrop() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  const w = Math.floor(innerWidth * dpr), h = Math.floor(innerHeight * dpr);
+  if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h; }
+  const grad = bctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, '#3a4a40');
+  grad.addColorStop(.55, '#4b5b4c');
+  grad.addColorStop(1, '#27352c');
+  bctx.fillStyle = grad;
+  bctx.fillRect(0, 0, w, h);
+  bctx.strokeStyle = 'rgba(235, 224, 185, 0.08)';
+  bctx.lineWidth = 1;
+  for (let i = 1; i <= 5; i++) {
+    const y = h * (.35 + i * .12);
+    bctx.beginPath();
+    bctx.moveTo(0, y);
+    bctx.quadraticCurveTo(w * .5, y + Math.sin(s.x * .02 + i) * 24 * dpr, w, y);
+    bctx.stroke();
+  }
+}
+
 function loop(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
-  game.tick(dt, {moving: false, sprint: false, sneak: false, submerged: height(s.x, s.z) < -1.2});
+  game.tick(dt);
   fogReveal(s.x, s.z, 180);
+  drawBackdrop();
   rctx.clearRect(0, 0, radar.width, radar.height);
   rctx.fillStyle = '#18241d'; rctx.beginPath(); rctx.arc(150, 150, 144, 0, TAU); rctx.fill();
   rctx.fillStyle = '#f3ad70'; rctx.beginPath(); rctx.arc(150, 150, 5, 0, TAU); rctx.fill();
